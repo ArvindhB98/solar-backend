@@ -44,7 +44,7 @@ const getLatestReading = async (req, res) => {
 const getReadings = async (req, res) => {
     try {
         const limit = Math.min(parseInt(req.query.limit) || 50, 1000)
-        const readingsList = await readings.find().sort({createdAt : -1}).limit().lean();
+        const readingsList = await readings.find().sort({createdAt : -1}).limit(10).lean();
         res.json(readingsList.reverse())
     } catch(err) {
         console.log(err)
@@ -54,4 +54,4 @@ const getReadings = async (req, res) => {
 
 
 
-module.exports = {createReading, getLatestReading}
+module.exports = {createReading, getLatestReading, getReadings}
