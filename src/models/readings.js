@@ -6,8 +6,6 @@ const schema = new mongoose.Schema({
     current : {type : Number, required : true},
     power : {type: Number, required : true},
     temp1 : Number,
-    temp2 : Number,
-    temp3 : Number,
     createdAt : {type : Date, default : Date.now, index: true},
 },
 {versionKey : false}
